@@ -35,11 +35,11 @@ int tun_alloc(char *dev, int flags)
     return fd;
 }
 
-/* Recopie en continu les paquets (buffer 2048 octets), avec gestion
-   des lectures/écritures interrompues et des écritures partielles. */
+/* Recopie en continu les paquets (buffer 65536 octets, adapté aux paquets IP
+   et au préfixe PI), avec gestion des interruptions et écritures partielles. */
 int tun_copy(int src_fd, int dst_fd)
 {
-    unsigned char buffer[2048];
+    unsigned char buffer[65536];
     for (;;) {
         ssize_t nr = read(src_fd, buffer, sizeof(buffer));
         if (nr == 0) return 0;
