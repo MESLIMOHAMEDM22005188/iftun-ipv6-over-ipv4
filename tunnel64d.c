@@ -110,7 +110,7 @@ static int send_frame(int sock, const unsigned char *packet, size_t len)
     unsigned char header[2];
     size_t off = 0;
 
-    if (len == 0 || len > MAX_PACKET) { errno = EMSGSIZE; return -1; }
+    if (len == 0) { errno = EMSGSIZE; return -1; }
     netlen = htons((uint16_t)len);
     memcpy(header, &netlen, sizeof(header));
 
