@@ -1,7 +1,5 @@
 # Section 1 — Configuration réseau des VM
 
-Le script `configure-section1.sh` applique les adresses du tableau du sujet. Il ne crée pas les VM ni leurs interfaces virtuelles : celles-ci doivent déjà exister et être reliées aux bons réseaux (Vagrant/VirtualBox et configuration du TP précédent).
-
 ## Plan d'adressage
 
 | VM | Interface 1 | Interface 2 |
